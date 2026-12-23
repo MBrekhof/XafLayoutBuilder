@@ -411,13 +411,13 @@ try
     // The same user hides the Customer column from the grid header's context menu; E2E 5 checks the export (EXPORT-001).
     await OpenListView(page, "Order_ListView", "ORD-001");
     await page.Locator("[role=tabpanel].dxbl-active th", new() { HasText = "Customer" }).First.ClickAsync(new() { Button = MouseButton.Right });
-    await page.GetByText("Hide This Column", new() { Exact = true }).First.ClickAsync();
+    await page.GetByText("Hide Column", new() { Exact = true }).First.ClickAsync();
     var headersAfterHide = await GridHeaders(page);
     for (var attempt = 0; attempt < 10 && headersAfterHide.Contains("Customer"); attempt++) {
         await page.WaitForTimeoutAsync(300);
         headersAfterHide = await GridHeaders(page);
     }
-    Assert(string.Join(",", headersAfterHide) == "Number,Order Date", $"Hide This Column hid Customer (got {string.Join(",", headersAfterHide)})");
+    Assert(string.Join(",", headersAfterHide) == "Number,Order Date", $"Hide Column hid Customer (got {string.Join(",", headersAfterHide)})");
 
     await OpenOrd001Detail(page);
     Console.WriteLine("    user diff rows for Admin: " + SqlScalar($"SELECT COUNT(*) FROM ModelDifferences WHERE UserId = '{adminId}'")

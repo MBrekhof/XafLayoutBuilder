@@ -1,10 +1,23 @@
 # Session handoff
 
-Updated 2026-09-20 (MODELEDITOR-012: the runtime Model Editor split out into its own repository; before that
+Updated 2026-12-23 (PKG-004: release 0.4.0 for DevExpress 26.2; before that 2026-09-20, MODELEDITOR-012: the runtime Model Editor split out into its own repository; before that
 2026-09-19: MODELEDITOR-009, -011, -014, -015 and -016, all Done since). Session plan:
 `XafLayoutBuilder-START.md` section 9.
 
-## Where things stand (end of 2026-09-20)
+## Session 2026-12-23: PKG-004, release 0.4.0 for DevExpress 26.2
+
+- **DevExpress 26.2.3; the packages accept `[26.2.3,26.3)`.** An application on 26.1 stays on 0.3.0. No builder code
+  changed. 160 unit tests, gate exit 0 with 102 assertions.
+- **The sample needed more than the card's two lines:** EF Core 10.0.16, `Microsoft.CodeAnalysis.*` 5.6.0 and SqlClient
+  6.1.8, because the older pins fail restore with NU1605 (downgrade).
+- **One gate step was red first:** the grid header menu says "Hide Column" on 26.2 where 26.1 said "Hide This Column".
+  26.2 replaced XAF's own menu with DxGrid's built-in one; no package code uses it, so only the test changed.
+- **The Cryptography.Xml pin (PKG-003) is gone:** DevExpress 26.2.3 requires the patched 10.0.16 itself.
+- **XafModelEditor is still on 26.1.6;** its bump is DX-003 on its own board.
+- **Reviewer:** Mistral Vibe's monthly quota was used up (resets 2027-01-01), so an in-session Anthropic reviewer did the
+  round: `docs/reviews/2026-12-23-PKG-004/`.
+
+## Where things stood at the end of 2026-09-20
 
 - **The runtime Model Editor is gone from this repository.** It moved to
   [XafModelEditor](https://github.com/MBrekhof/XafModelEditor) (private, `main`) on 2026-09-20, MODELEDITOR-012, with
@@ -12,9 +25,9 @@ Updated 2026-09-20 (MODELEDITOR-012: the runtime Model Editor split out into its
   `docs/plans/2026-09-20-modeleditor-012-split-to-xafmodeleditor.md`. **The MODELEDITOR sections further down are
   history**; the plans they link to now live in the new repository's `docs/plans/`, as do `model-editor-scope.md`, the
   DevExpress support request draft and the "Runtime Model Editor" half of `docs/api-notes.md`.
-- **This repository is the builder and nothing else:** Core, Module, Blazor, Appearance, the sample, 157 unit tests and
+- **This repository is the builder and nothing else:** Core, Module, Blazor, Appearance, the sample, 157 unit tests (then) and
   a gate of 102 assertions, all green after the removal (`dotnet build` clean, gate exit 0).
-- **Two repositories now, and they collide if run together.** Both pin DevExpress 26.1.6 — move them together — and
+- **Two repositories now, and they collide if run together.** Both pinned DevExpress 26.1.6 then — move them together — and
   both gates use port :5100, so never run them at the same time. Their LocalDB catalogs are separate
   (`XafLayoutBuilder.Sample` and `XafModelEditor.Sample`), which is what keeps one gate from clearing the other's
   `ModelDifferences` rows.
@@ -34,7 +47,7 @@ Updated 2026-09-20 (MODELEDITOR-012: the runtime Model Editor split out into its
   the same time. Codex on this machine is flaky: "setup refresh had errors" means it read nothing and reported nothing —
   retry rather than believe a clean result.
 
-**State: the POC is complete.** All seven sessions are done, `dotnet build` is clean, 157 unit tests pass, and the E2E
+**State: the POC is complete.** All seven sessions are done, `dotnet build` is clean, 160 unit tests pass, and the E2E
 gate exits 0. The repository is public on GitHub, MIT licensed. Open work lives on ContextBoard, project
 **XafLayoutBuilder** (id 32).
 

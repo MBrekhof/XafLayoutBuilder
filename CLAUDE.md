@@ -6,7 +6,7 @@ things stand and what is open.
 
 ## Project overview
 
-DevExpress XAF 26.1 Blazor Server POC (.NET 10, EF Core 10, SQL Server LocalDB): a fluent C#
+DevExpress XAF 26.2 Blazor Server POC (.NET 10, EF Core 10, SQL Server LocalDB): a fluent C#
 builder declares a business class's DetailView layout and ListView columns, generator updaters
 pour that into the Application Model as generated-layer defaults, and an admin action exports any
 view's current layout back to the same fluent C#.
@@ -70,8 +70,8 @@ Playwright 1.49 uses `chromium-1148`; if the gate exits 2, run
 
 ## Non-negotiables (start document section 10, plus what the sessions added)
 
-- **DevExpress 26.1 only**, at the version in `Directory.Build.props` (`DevExpressVersion`, 26.1.6;
-  the packages accept `[26.1.6,26.2)`). Never mix in 25.2 packages, never float the version again.
+- **DevExpress 26.2 only**, at the version in `Directory.Build.props` (`DevExpressVersion`, 26.2.3;
+  the packages accept `[26.2.3,26.3)`). Never mix in packages of another release, never float the version again.
 - **Package versions:** `PackageVersion` in `Directory.Build.props`, never `Version` (XAF records the
   module's assembly version in the database and refuses a lower one). Bump it before each push to
   the private GitHub Packages feed (source `github-mbrekhof`); a pushed version cannot be pushed again.
@@ -83,7 +83,7 @@ Playwright 1.49 uses `chromium-1148`; if the gate exits 2, run
   `SESSION_HANDOFF.md`.
 - **EF Core only, never XPO.**
 - **Verify every DevExpress API claim** in dxdocs or the installed source at
-  `C:\Program Files\DevExpress 26.1\Components\Sources\DevExpress.ExpressApp`. Findings go into
+  `C:\Program Files\DevExpress 26.2\Components\Sources\DevExpress.ExpressApp`. Findings go into
   `docs/api-notes.md` with file and line.
 - **No `ModelNodesGenerator` subclasses, updaters only.** If something seems to need a generator,
   stop and write why in `BACKBURNER.md` (does not exist yet; nothing has needed one).

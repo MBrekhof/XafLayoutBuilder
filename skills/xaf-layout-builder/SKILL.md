@@ -5,7 +5,7 @@ description: Declare a DevExpress XAF class's DetailView layout and ListView col
 
 # XafLayoutBuilder
 
-Typed, compile-checked layout for XAF (26.1, EF Core, Blazor tested). The builder output becomes
+Typed, compile-checked layout for XAF (26.2, EF Core, Blazor tested). The builder output becomes
 the generated (zero) layer of the Application Model. Module XAFML, the administrator's shared
 differences and each user's differences still apply on top: the builder replaces the *default*,
 nothing else. Changes appear after an application restart.

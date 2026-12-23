@@ -4,8 +4,8 @@ Typed, compile-checked C# for DevExpress XAF view layouts, poured into the Appli
 generated-layer defaults. The running Blazor app stays the visual designer. The source of truth
 becomes a fluent builder next to the business class instead of `Model.xafml`.
 
-**Status: proof of concept, version 0.3.0, complete against its start document** (`XafLayoutBuilder-START.md`).
-Built and tested with DevExpress XAF 26.1.6, .NET 10, EF Core 10, SQL Server LocalDB and Blazor
+**Status: proof of concept, version 0.4.0, complete against its start document** (`XafLayoutBuilder-START.md`).
+Built and tested with DevExpress XAF 26.2.3, .NET 10, EF Core 10, SQL Server LocalDB and Blazor
 Server. One subject (the sample `Order`), one end-to-end gate, and the limitations listed below.
 
 > **Inspired by [DevExpress Support Center ticket T1206756](https://supportcenter.devexpress.com/ticket/details/T1206756)**,
@@ -83,7 +83,7 @@ That file is the sample's only layout source for `Order`; the sample module has 
 
 ## Latest changes
 
-Session of 2026-09-20: the runtime Model Editor moved to [XafModelEditor](https://github.com/MBrekhof/XafModelEditor), with its tests, its gate steps and its docs; this repository keeps the builder, its four packages, 157 unit tests and its own gate (MODELEDITOR-012).
+Session of 2026-12-23: release 0.4.0, the four packages for DevExpress 26.2 (PKG-004).
 One line per change is in [CHANGELOG.md](CHANGELOG.md), the detail in [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
 
 ## Screenshots
@@ -107,7 +107,7 @@ From the E2E gate's run on the sample.
 
 ## Run it
 
-Requirements: .NET 10 SDK, a DevExpress 26.1 NuGet feed (licensed), SQL Server LocalDB. The E2E
+Requirements: .NET 10 SDK, a DevExpress 26.2 NuGet feed (licensed), SQL Server LocalDB. The E2E
 gate also needs Playwright's Chromium.
 
 ```bash
@@ -130,7 +130,7 @@ catalog `XafLayoutBuilder.Sample` and its users on first start in Debug builds.
 ## Packages
 
 `XafLayoutBuilder.Core`, `XafLayoutBuilder.Module`, `XafLayoutBuilder.Blazor` and
-`XafLayoutBuilder.Appearance` (from the next feed version) are published as private NuGet packages on the owner's
+`XafLayoutBuilder.Appearance` are published as private NuGet packages on the owner's
 GitHub Packages feed; nothing is on nuget.org. Without access
 to that feed, reference the projects instead.
 
@@ -145,8 +145,8 @@ Register the feed once per machine, for restore, with a token that has `read:pac
 Without `--store-password-in-clear-text` NuGet stores the password encrypted (Windows only). If the
 `gh` token changes, run the same command as `dotnet nuget update source` or restores fail with 401.
 The feed does not accept the same version twice, so bump `PackageVersion` in
-`Directory.Build.props` before every push, and give the changelog's Unreleased lines that version. The packages need DevExpress 26.1.6 or a later 26.1
-patch and refuse 26.2; the version the repository builds against is `DevExpressVersion` in the same
+`Directory.Build.props` before every push, and give the changelog's Unreleased lines that version. The packages need DevExpress 26.2.3 or a later 26.2
+patch and refuse 26.3 (0.3.0 is the version for DevExpress 26.1); the version the repository builds against is `DevExpressVersion` in the same
 file.
 
 ## Use it in your own solution

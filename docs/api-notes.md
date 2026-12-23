@@ -2,7 +2,8 @@
 
 Findings from section 7 of the start document, verified 2026-09-11 against dxdocs and the
 installed source at `C:\Program Files\DevExpress 26.1\Components\Sources\DevExpress.ExpressApp`.
-Each line says where it was verified. Skill material for `skills/xaf-layout-builder/SKILL.md`.
+File and line references below are to that 26.1 source; on 26.2.3 the unit tests and the E2E gate pass
+(PKG-004, 2026-12-23; the grid header menu is DxGrid's own now), but the line numbers were not rechecked. Each line says where it was verified. Skill material for `skills/xaf-layout-builder/SKILL.md`.
 
 ## Generators and updaters
 
@@ -341,7 +342,8 @@ Each line says where it was verified. Skill material for `skills/xaf-layout-buil
   `xaf-layouteditor-menu` with a Layout Tree View and Hidden Items; no element has a `draggable`
   attribute, so the drag is pointer-event based and Playwright drives it with mouse down, stepped
   moves and mouse up; closing the window leaves the change saved in the user's `ModelDifferences`
-  row in the same session. A grid header's context menu has Hide This Column.
+  row in the same session. A grid header's context menu has Hide Column: 26.2 uses DxGrid's
+  built-in menu (`Editors/DxGrid/DxGridListEditor.cs` 257-258), where 26.1 had XAF's own with Hide This Column.
 - `IModelMemberViewItem.PropertyName` is the bound member; the node `Id` is free text and only
   usually the same. Anything printed as a member lambda must come from `PropertyName`
   (`CommonInterfaces.cs` 665).
